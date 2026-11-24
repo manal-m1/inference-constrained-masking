@@ -1,0 +1,1 @@
+{"age": ["marital-status", "relationship", "hours-per-week"], "race": ["native-country", "education-num", "fnlwgt"], "sex": ["relationship", "occupation"], "marital-status": ["relationship", "age"], "native-country": ["education-num", "race", "marital-status"], "occupation": ["workclass", "education-num", "sex"]}

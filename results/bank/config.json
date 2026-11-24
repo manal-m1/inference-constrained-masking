@@ -1,0 +1,59 @@
+{
+ "DATASET": "bank",
+ "DATA_PATH": null,
+ "N_ROWS": 15000,
+ "DATA_SEED": 0,
+ "SEEDS": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "SPLIT": {
+  "release": 0.45,
+  "val": 0.15,
+  "aux_opt": 0.1,
+  "aux_eval": 0.1,
+  "test": 0.2
+ },
+ "RF_TREES": 60,
+ "ATTACKERS": [
+  "rf",
+  "hgb"
+ ],
+ "UNIFORM_GRID": [
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "EPS_GRID": [
+  0.5,
+  1,
+  2,
+  4,
+  8
+ ],
+ "N_RANDOM": 3,
+ "N_LINK_TARGETS": 500,
+ "RUN_NSGA": true,
+ "RUN_2OBJ": false,
+ "POP": 16,
+ "GEN": 6,
+ "OPT_PRIVACY": "direct",
+ "THRESHOLD": 0.5,
+ "MIN_GROUP": 30,
+ "DROP_BANK_DURATION": true,
+ "OPT_RF_TREES": 30,
+ "RUN_DAM": true,
+ "DAM_TAUS": [
+  0.25,
+  0.4
+ ],
+ "DAM_STEP": 0.25,
+ "DAM_MARGIN": 0.02,
+ "DAM_EO_TOL": 0.05,
+ "DAM_K": 3,
+ "OUT_DIR": "results"
+}

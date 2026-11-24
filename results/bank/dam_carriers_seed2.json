@@ -1,0 +1,1 @@
+{"age": ["marital", "job", "education"], "job": ["education", "age", "euribor3m"], "marital": ["age", "job", "campaign"], "education": ["job", "age", "euribor3m"], "default": ["education", "emp.var.rate", "age"], "housing": ["loan"]}

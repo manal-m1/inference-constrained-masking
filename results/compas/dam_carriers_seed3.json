@@ -1,0 +1,1 @@
+{"age": ["priors_count", "race", "juv_other_count"], "sex": ["priors_count", "c_charge_degree"], "race": ["age", "priors_count", "c_charge_degree"], "priors_count": ["age", "c_charge_degree", "juv_misd_count"], "juv_fel_count": ["priors_count", "c_charge_degree"], "c_charge_degree": ["age", "priors_count", "race"]}
