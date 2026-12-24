@@ -1,7 +1,7 @@
-# Beyond Attribute-Level Protection: Dependency-Aware Data Privacy for Structured Data
+# Beyond Attribute-Level Privacy: Closing Inference Leaks in Structured Data
 
-Reproducibility package for the paper *Beyond Attribute-Level Protection: Dependency-Aware Data Privacy
-for Structured Data* (Manal Gasmi, Karim Baïna, Salah Baïna), under submission to PVLDB Vol. 20.
+Reproducibility package for the paper *Beyond Attribute-Level Privacy: Closing Inference Leaks in Structured
+Data* (Manal Gasmi, Karim Baïna, Salah Baïna), under submission to PVLDB Vol. 20.
 
 ## What the paper is about
 
@@ -9,14 +9,14 @@ Tables shared by organizations contain personally identifiable information (PII)
 information (SPI) and sensitive PII (SPII). Current protection tools treat each attribute on its own:
 a column labeled sensitive is masked, and the other columns are published unchanged. The paper shows that
 a sensitive attribute often remains inferable from these other columns, so its protection is bounded by an
-*inference floor* that masking the column itself cannot lower. It proposes **DAM** (Dependency-Aware Masking),
+*inference floor* that masking the column itself cannot lower. It proposes **ICM** (Inference-Constrained Masking),
 which finds the columns that carry information about each sensitive attribute, extends protection to them
 under a fairness tolerance, and reports the attributes whose risk budget cannot be met.
 
 This repository contains everything needed to check the results:
 
 - the full experimental pipeline: attribute-level masking baselines, local differential privacy,
-  NSGA-III and random search over per-attribute strengths, and DAM;
+  NSGA-III and random search over per-attribute strengths, and ICM;
 - the raw results behind every table and figure of the paper;
 - the scripts that rebuild the tables and figures from these results.
 
@@ -32,6 +32,8 @@ figures/                          figures produced by the scripts in analysis/
 data/README.md                    data sources (the data are downloaded, not redistributed)
 ```
 
+File and script names (`dam_*`) keep the method's earlier working name, DAM; they refer to ICM.
+
 ## Installation
 
 Python 3.11 or later is required; the runs reported in the paper used Python 3.13.
@@ -46,7 +48,7 @@ pip install -r requirements.txt
 
 ```bash
 python analysis/make_floor_figure.py           # Figure 1 (inference floors) and the numbers of the motivation study
-python analysis/make_tables_and_tradeoff.py    # DAM tables (held-out results, carriers, cost) and the trade-off figure
+python analysis/make_tables_and_tradeoff.py    # ICM tables (held-out results, carriers, cost) and the trade-off figure
 python analysis/dam_analysis.py adult          # detailed report for one dataset (also: bank, compas)
 ```
 
@@ -68,7 +70,7 @@ For each of five seeds, a run evaluates:
 - policies built from the dual sensitivity score only, and from the fuzzy controller only;
 - local DP at five privacy budgets;
 - NSGA-III and random search, with 96 evaluations each;
-- DAM and its attribute-level ablation DAM-S, at two risk budgets.
+- ICM and its attribute-level ablation ICM-S, at two risk budgets.
 
 Results are saved to `results/<dataset>/` after every evaluation, so an interrupted run resumes where it
 stopped. To start again from scratch, first move the existing `results/<dataset>/` folder elsewhere.
@@ -81,7 +83,7 @@ python scripts/run_experiments.py --dataset synthetic --fast --no-estimate
 
 Run times measured on a 2-vCPU machine:
 
-| Dataset | Baselines | DAM |
+| Dataset | Baselines | ICM |
 |---|---|---|
 | COMPAS | about 12 min | 10 to 30 min |
 | Adult | about 18 min | 10 to 30 min |
@@ -98,10 +100,10 @@ Run times measured on a 2-vCPU machine:
 |---|---|
 | Motivation study: held-out results table | `results/*/summary_mean.csv`, `results/*/summary_ci95.csv` |
 | Inference floor figure | `analysis/make_floor_figure.py`, `results/*/attacks_by_attribute.csv` |
-| DAM held-out results and satisfaction rates | `analysis/make_tables_and_tradeoff.py` |
+| ICM held-out results and satisfaction rates | `analysis/make_tables_and_tradeoff.py` |
 | Carrier analysis table | `results/*/dam_importances.csv` |
-| DAM cost and infeasibility table | `results/*/dam_runs.csv` |
-| Trace of one DAM run (Adult, seed 0) | `results/adult/dam_seed0_DAM_tau0.25.json` (field `log`) |
+| ICM cost and infeasibility table | `results/*/dam_runs.csv` |
+| Trace of one ICM run (Adult, seed 0) | `results/adult/dam_seed0_DAM_tau0.25.json` (field `log`) |
 | NSGA-III vs. random search hypervolume | `results/*/search_hv.csv` |
 | Experiment configuration | `results/*/config.json` |
 
@@ -111,7 +113,7 @@ Content of the main result files:
   protected table and testing on real data, and AUC on a protected test set), attack lifts, record-linkage
   success, fairness gaps and information loss.
 - `attacks_by_attribute.csv`: one row per method, parameter, seed, attribute, attack view and attacker.
-- `dam_seed<s>_<variant>_tau<t>.json`: the frozen DAM policy, the attributes reported infeasible, the
+- `dam_seed<s>_<variant>_tau<t>.json`: the frozen ICM policy, the attributes reported infeasible, the
   oracle risks and the log of every iteration.
 
 ## Protocol in brief
