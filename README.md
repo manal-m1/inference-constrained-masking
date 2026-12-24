@@ -23,16 +23,14 @@ This repository contains everything needed to check the results:
 ## Repository layout
 
 ```
-src/dam_experiments.py            experiment pipeline (jupytext "percent" source of the notebook)
-notebooks/dam_experiments.ipynb   the same pipeline as a notebook (runs on Colab or Kaggle)
+src/icm_experiments.py            experiment pipeline (jupytext "percent" source of the notebook)
+notebooks/icm_experiments.ipynb   the same pipeline as a notebook (runs on Colab or Kaggle)
 scripts/run_experiments.py        runs the pipeline for one dataset; resumable
 analysis/                         scripts that rebuild the paper's tables and figures from results/
 results/<dataset>/                raw outputs of the runs reported in the paper (CSV and JSON)
 figures/                          figures produced by the scripts in analysis/
 data/README.md                    data sources (the data are downloaded, not redistributed)
 ```
-
-File and script names (`dam_*`) keep the method's earlier working name, DAM; they refer to ICM.
 
 ## Installation
 
@@ -49,10 +47,10 @@ pip install -r requirements.txt
 ```bash
 python analysis/make_floor_figure.py           # Figure 1 (inference floors) and the numbers of the motivation study
 python analysis/make_tables_and_tradeoff.py    # ICM tables (held-out results, carriers, cost) and the trade-off figure
-python analysis/dam_analysis.py adult          # detailed report for one dataset (also: bank, compas)
+python analysis/icm_analysis.py adult          # detailed report for one dataset (also: bank, compas)
 ```
 
-The outputs are written to `figures/`: `floor.pdf`, `tradeoff_dam.pdf` and `latex_tables.json`.
+The outputs are written to `figures/`: `floor.pdf`, `tradeoff_icm.pdf` and `latex_tables.json`.
 
 ### Option 2: rerun the experiments (a few hours)
 
@@ -101,9 +99,9 @@ Run times measured on a 2-vCPU machine:
 | Motivation study: held-out results table | `results/*/summary_mean.csv`, `results/*/summary_ci95.csv` |
 | Inference floor figure | `analysis/make_floor_figure.py`, `results/*/attacks_by_attribute.csv` |
 | ICM held-out results and satisfaction rates | `analysis/make_tables_and_tradeoff.py` |
-| Carrier analysis table | `results/*/dam_importances.csv` |
-| ICM cost and infeasibility table | `results/*/dam_runs.csv` |
-| Trace of one ICM run (Adult, seed 0) | `results/adult/dam_seed0_DAM_tau0.25.json` (field `log`) |
+| Carrier analysis table | `results/*/icm_importances.csv` |
+| ICM cost and infeasibility table | `results/*/icm_runs.csv` |
+| Trace of one ICM run (Adult, seed 0) | `results/adult/icm_seed0_ICM_tau0.25.json` (field `log`) |
 | NSGA-III vs. random search hypervolume | `results/*/search_hv.csv` |
 | Experiment configuration | `results/*/config.json` |
 
@@ -113,7 +111,7 @@ Content of the main result files:
   protected table and testing on real data, and AUC on a protected test set), attack lifts, record-linkage
   success, fairness gaps and information loss.
 - `attacks_by_attribute.csv`: one row per method, parameter, seed, attribute, attack view and attacker.
-- `dam_seed<s>_<variant>_tau<t>.json`: the frozen ICM policy, the attributes reported infeasible, the
+- `icm_seed<s>_<variant>_tau<t>.json`: the frozen ICM policy, the attributes reported infeasible, the
   oracle risks and the log of every iteration.
 
 ## Protocol in brief
