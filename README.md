@@ -131,14 +131,11 @@ stated class of attackers. They are not differential privacy guarantees. The loc
 epsilon-local differential privacy for the perturbed columns only.
 ## Platform demonstration
 
-The methods of this line of work are deployed in **DataShield**, a data and AI governance platform running on
-the Hortonworks Data Platform (HDFS, Hive, HBase, Atlas, Ranger). The demonstration guide shows the platform
-screen by screen on synthetic data, explains every number displayed, and maps each feature to the
-contribution it implements:
+The authors' data-governance platform, **DataShield**, runs on the Hortonworks Data Platform (HDFS, Hive,
+HBase, Atlas, Ranger). The demonstration guide shows the platform screen by screen on synthetic data,
+explains every number displayed, and maps each feature to the contribution it implements:
+[DataShield_Demo_Guide.pdf](DataShield_Demo_Guide.pdf).
 
-- [docs/demo/DataShield_Demo_Guide.pdf](docs/demo/DataShield_Demo_Guide.pdf) (LaTeX source and figures in `docs/demo/`)
-
-The guide is supplementary material: it is not needed to reproduce the results of the paper.
-## License
+The guide is supplementary material: it is not needed to reproduce the results of the paper.## License
 
 Code: MIT (see `LICENSE`). Data: see `data/README.md` for sources and terms of use.
